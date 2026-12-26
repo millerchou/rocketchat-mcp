@@ -83,7 +83,7 @@ class AttachmentDownloadTests(unittest.IsolatedAsyncioTestCase):
         self.client._client = httpx.AsyncClient(transport=httpx.MockTransport(self.respond))
         rocketchat.rocket_client = self.client
         original_mkstemp = tempfile.mkstemp
-        self.temp_patch = patch.object(rocketchat.tempfile, 'mkstemp', side_effect=lambda **kwargs: original_mkstemp(dir=self.directory.name, **kwargs))
+        self.temp_patch = patch.object(tempfile, 'mkstemp', side_effect=lambda **kwargs: original_mkstemp(dir=self.directory.name, **kwargs))
         self.temp_patch.start()
 
     async def asyncTearDown(self):
